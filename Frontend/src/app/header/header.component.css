@@ -1,0 +1,57 @@
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  height: 70px;
+  /* background-color: #1976d2;  */
+  background-color: #1B3C53; /* Material Blue */
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 500;
+  padding: 0 16px;
+  flex-wrap: nowrap;
+}
+
+.logo {
+  position: absolute;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.logo img {
+  height: 60px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 29px;
+}
+
+.title {
+  flex-grow: 1;
+  text-align: center;
+  padding: 0 40px; /* add spacing to avoid text overlapping logo */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 2.0rem;
+}
+
+/* ✅ Responsive tweaks for smaller screens */
+@media (max-width: 600px) {
+  .app-header {
+    font-size: 1.1rem;
+    height: 60px;
+  }
+
+  .logo img {
+    height: 32px;
+  }
+
+  .title {
+    font-size: 1rem;
+    padding: 0 30px;
+  }
+}

@@ -1,0 +1,37 @@
+/* Custom navbar background color */
+.custom-navbar {
+  /* background-color: #456882; */
+  background-color: #6d9bbe;
+  padding: 0.8rem 1rem;
+}
+
+/* Increase font size for nav links */
+.custom-nav-link {
+  font-size: 1.2rem;
+  color: white !important;
+  margin-right: 15px;
+}
+
+/* Button styles */
+.custom-btn {
+  font-size: 1.1rem;
+  padding: 0.4rem 1rem;
+}
+
+/* Optional: Make navbar sticky */
+.custom-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+/* Active nav link background */
+.active-link {
+  background-color: #D2C1B6; /* Slightly lighter purple */
+  border-radius: 5px;
+  padding: 0.3rem 0.7rem;
+  color: white !important;
+}
+.custom-nav-link,
+.active-link {
+  transition: background-color 0.3s ease;
+}

@@ -1,0 +1,33 @@
+/* login.component.css */
+.container {
+  max-width: 400px;
+  margin: 50px auto;
+  text-align: center;
+}
+.container h1{
+    text-decoration: underline;
+    color: rgb(16, 50, 92);
+}
+
+.card-shadow {
+    margin-top: 30px;
+  background-color: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+button[type="submit"] {
+  width: 100%;
+}
+
+
+::ng-deep .account{
+  text-align: left;
+  padding-top: 20px;
+}

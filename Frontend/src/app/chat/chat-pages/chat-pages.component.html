@@ -1,0 +1,294 @@
+<div class="d-flex h-100">
+  <!-- Sidebar -->
+
+
+  <div class="sidebar p-3 border-end" style="width: 300px;">
+
+
+    <div class="d-flex align-items-center justify-content-between p-2 border-bottom bg-light">
+      <!-- Profile Avatar + Icons together -->
+      <div class="d-flex align-items-center">
+       
+
+        <!-- Profile Circle (click to open modal) -->
+        <div class="rounded-circle d-flex align-items-center justify-content-center me-2"
+          style="width: 40px; height: 40px; background-color: #6c757d; color: white; font-weight: bold; font-size: 16px; cursor: pointer;"
+          data-bs-toggle="modal" data-bs-target="#profileModal">
+          <ng-container *ngIf="user?.profile_image; else letterAvatarTop">
+            <img [src]="user?.profile_image" alt="avatar" class="rounded-circle"
+              style="width: 100%; height: 100%; object-fit: cover;" />
+          </ng-container>
+          <ng-template #letterAvatarTop>
+            {{ user?.name | slice:0:1 }}
+          </ng-template>
+        </div>
+
+        <!-- Action Icons (immediately next to circle) -->
+        <div class="d-flex align-items-center">
+          <button class="btn btn-link text-muted px-2" title="Dark Mode">
+            <i class="bi bi-moon"></i>
+          </button>
+          <button class="btn btn-link text-muted px-2" title="Status">
+            <i class="bi bi-circle"></i>
+          </button>
+          <button class="btn btn-link text-muted px-2" title="New Chat">
+            <i class="bi bi-chat-left-text"></i>
+          </button>
+          <button class="btn btn-link text-muted px-2" title="Menu">
+            <i class="bi bi-three-dots-vertical"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+
+
+
+    <input type="text" class="form-control mb-3" placeholder="Search users..." [(ngModel)]="searchText" />
+
+    <div *ngFor="let u of filteredUsers()" class="user-item d-flex align-items-center p-2 mb-1"
+      [class.bg-light]="currentPeer?.id === u.id" (click)="selectUser(u)">
+
+      <!-- Avatar Circle -->
+
+
+      <!-- User Avatar (Clickable) -->
+      <div class="rounded-circle d-flex align-items-center justify-content-center me-2"
+        style="width: 35px; height: 35px; background-color: #6c757d; color: white; font-weight: bold; font-size: 14px; cursor: pointer;">
+        <ng-container *ngIf="u.profile_image; else letterAvatar">
+          <img [src]="u.profile_image" alt="avatar" class="rounded-circle"
+            style="width: 100%; height: 100%; object-fit: cover;" />
+        </ng-container>
+        <ng-template #letterAvatar>
+          {{ u.name | slice:0:1 }}
+        </ng-template>
+      </div>
+
+
+
+
+      <!-- Username -->
+      <span class="flex-grow-1" style="font-size: 14px;">{{ u.name }}</span>
+
+      <!-- Status Dot -->
+      <span class="ms-2" [ngClass]="{'text-success': u.status==='online', 'text-secondary': u.status!=='online'}"
+        style="font-size: 12px;">●</span>
+    </div>
+  </div>
+
+
+  <!-- Chat Main Area -->
+  <div class="flex-fill d-flex flex-column">
+    <div *ngIf="currentPeer; else placeholder" class="chat-area d-flex flex-column h-100">
+
+      <!-- Header -->
+
+      <div class="chat-header p-3 border-bottom d-flex align-items-center gap-2">
+        <!-- Avatar Circle -->
+        <div class="rounded-circle d-flex align-items-center justify-content-center"
+          style="width: 40px; height: 40px; background-color: #6c757d; color: white; font-weight: bold; font-size: 16px;"
+          (click)="toggleContactInfo(currentPeer)">
+          <ng-container *ngIf="currentPeer?.profile_image; else letterAvatar">
+            <img [src]="currentPeer.profile_image" alt="avatar" class="rounded-circle"
+              style="width: 100%; height: 100%; object-fit: cover;" />
+          </ng-container>
+          <ng-template #letterAvatar>
+            {{ currentPeer.name | slice:0:1 }}
+          </ng-template>
+        </div>
+
+        <div>
+          <h5 class="mb-0">{{ currentPeer.name }}</h5>
+          <small [class.text-success]="currentPeer.status==='online'"
+            [class.text-secondary]="currentPeer.status!=='online'">
+            {{ currentPeer.status }}
+          </small>
+        </div>
+      </div>
+
+
+      
+      <div class="chat-body flex-fill p-3 overflow-auto">
+        <div *ngFor="let m of messages" class="mb-2 d-flex flex-column"
+          [ngClass]="{'align-items-end': m.sender_id === meId, 'align-items-start': m.sender_id !== meId}">
+
+          <!-- Message bubble -->
+          <div class="d-flex align-items-center">
+            <!-- Left avatar -->
+            <div *ngIf="m.sender_id !== meId"
+              class="rounded-circle d-flex align-items-center justify-content-center me-2"
+              style="width: 35px; height: 35px; background-color: #6c757d; color: white; font-weight: bold;">
+              {{ m.Sender?.name | slice:0:1 }}
+            </div>
+
+            <!-- Bubble -->
+            <div class="px-3 py-2 rounded" [ngClass]="{
+             'bg-primary text-white': m.sender_id===meId,
+             'bg-light text-dark': m.sender_id!==meId
+           }" style="max-width: 70%; word-wrap: break-word;">
+              <div>{{ m.message }}</div>
+              <small class="d-block text-end text-muted" style="font-size: 0.7rem;">
+                {{ m.createdAt | date:'shortTime' }}
+              </small>
+            </div>
+
+            <!-- Right avatar -->
+            <div *ngIf="m.sender_id === meId"
+              class="rounded-circle d-flex align-items-center justify-content-center ms-2"
+              style="width: 35px; height: 35px; background-color: #0d6efd; color: white; font-weight: bold;">
+              {{ m.Sender?.name | slice:0:1 }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+
+      <!-- <div *ngIf="isPeerTyping" class="text-muted fst-italic">...</div> -->
+      <div *ngIf="isPeerTyping" class="typing-indicator text-muted">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+
+      <form class="chat-footer p-3 border-top d-flex" (ngSubmit)="sendMessage()">
+        <input [(ngModel)]="draft" name="draft" class="form-control me-2" placeholder="Type a message..."
+          (input)="onInputChange()" />
+        <button class="btn btn-primary"><i class="bi bi-send-fill"></i></button>
+      </form>
+    </div>
+
+    <!-- <ng-template #placeholder class="d-flex align-items-center justify-content-center h-100">
+      <span class="text-muted">Select a user to start chatting</span>
+    </ng-template> -->
+    <ng-template #placeholder>
+      <div
+        class="placeholder-container text-center d-flex flex-column justify-content-center align-items-center h-100 w-100">
+        <img src="../../../assets/images/chatimg1.jpg" alt="WhatsApp Illustration" class="img-fluid mb-4"
+          style="max-width: 800px;" />
+        <h4 class="text-white"> Web Chat</h4>
+        <p class="text-secondary small mb-1">
+          Send and receive messages without keeping your phone online.
+        </p>
+        <p class="text-secondary small">
+          Use WebChat on up to 4 linked devices and 1 phone at the same time.
+        </p>
+        <p class="text-muted mt-4">
+          Built by <a href="#" class="text-decoration-none text-primary">Uday Kumar</a> <span
+            class="text-danger">♥</span>
+        </p>
+      </div>
+    </ng-template>
+
+  </div>
+</div>
+
+<!-- Contact Info Sidebar -->
+<div class="contact-info-sidebar position-fixed top-0 end-0 bg-white border-start shadow"
+  *ngIf="showContactInfo && selectedUser" style="width: 300px; height: 100%; z-index: 1050; overflow-y: auto;">
+
+  <!-- Header -->
+  <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+    <h6 class="mb-0 fw-bold">Contact Info</h6>
+    <button class="btn btn-sm btn-outline-secondary" (click)="closeContactInfo()">✕</button>
+  </div>
+
+  <!-- Avatar -->
+  <div class="text-center p-3">
+    <div class="rounded-circle mx-auto mb-2" style="width: 100px; height: 100px; overflow: hidden;">
+      <img *ngIf="selectedUser?.profile_image; else letterAvatarBig" [src]="selectedUser?.profile_image" alt="avatar"
+        class="rounded-circle" style="width: 100%; height: 100%; object-fit: cover;"   (click)="openImageModal(selectedUser?.profile_image)"/>
+      <ng-template #letterAvatarBig>
+        <div class="bg-secondary text-white d-flex align-items-center justify-content-center rounded-circle"
+          style="width: 100%; height: 100%; font-size: 36px; font-weight: bold;">
+          {{ selectedUser?.name | slice:0:1 }}
+        </div>
+      </ng-template>
+    </div>
+    <h5 class="mb-1">{{ selectedUser?.name }}</h5>
+  </div>
+
+  <!-- Info -->
+  <div class="p-3">
+    <p><strong>Bio:</strong> {{ selectedUser?.bio || 'No bio available' }}</p>
+    <p><strong>Mobile:</strong> {{ selectedUser?.number || 'N/A' }}</p>
+    <p><strong>Status:</strong>
+      <span [class.text-success]="selectedUser?.status==='online'"
+        [class.text-secondary]="selectedUser?.status!=='online'">
+        {{ selectedUser?.status }}
+      </span>
+    </p>
+  </div>
+</div>
+
+<!-- Enlarged Image Modal -->
+<div *ngIf="enlargedImage" 
+     class="modal-backdrop"
+     (click)="closeImageModal()">
+  <img [src]="enlargedImage" alt="Enlarged avatar" class="enlarged-image" />
+</div>
+
+
+
+<!-- Profile Edit Modal -->
+<div class="modal fade" id="profileModal" tabindex="-1" aria-labelledby="profileModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <!-- Header -->
+      <div class="modal-header">
+        <h5 class="modal-title" id="profileModalLabel">Profile</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body text-center">
+        <!-- Profile Image -->
+        <div class="mb-3">
+          <div class="rounded-circle mx-auto d-flex align-items-center justify-content-center"
+            style="width: 100px; height: 100px; background-color: #6c757d; overflow: hidden;">
+            <ng-container *ngIf="previewImage || user?.profile_image; else letterAvatar">
+              <img [src]="previewImage || user?.profile_image" class="w-100 h-100" style="object-fit: cover;"
+                alt="profile"   (click)="openImageModal(user?.profile_image)" />
+            </ng-container>
+            <ng-template #letterAvatar>
+              <span class="text-white fs-2 fw-bold">
+                {{ user?.name | slice:0:1 }}
+              </span>
+            </ng-template>
+          </div>
+          <input type="file" class="form-control mt-2" (change)="onFileSelected($event)" />
+        </div>
+
+        <!-- Name -->
+        <div class="mb-3 text-start">
+          <label class="form-label fw-bold">Name</label>
+          <input type="text" class="form-control" [(ngModel)]="user.name" />
+        </div>
+
+        <!-- Bio -->
+        <div class="mb-3 text-start">
+          <label class="form-label fw-bold">About</label>
+          <textarea class="form-control" rows="2" [(ngModel)]="user.bio"></textarea>
+        </div>
+
+        <!-- Phone (readonly) -->
+        <div class="mb-3 text-start">
+          <label class="form-label fw-bold">Phone number</label>
+          <input type="text" class="form-control" [value]="user.number" readonly />
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" (click)="saveProfile()">Save</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<p-toast></p-toast>

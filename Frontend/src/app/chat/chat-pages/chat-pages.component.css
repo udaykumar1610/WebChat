@@ -1,0 +1,96 @@
+/* chat-pages.component.css */
+.sidebar { background: #f8f9fa; }
+.user-item:hover { background: #e9ecef; cursor: pointer; }
+.chat-header small { font-size: 0.9em; }
+.typing-indicator {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 5px 10px;
+  height: 20px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background-color: #6c757d; /* Bootstrap 'text-muted' color */
+  border-radius: 50%;
+  animation: wave 1.3s infinite ease-in-out;
+}
+
+.dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes wave {
+  0%, 60%, 100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-6px); /* Moves the dot up */
+  }
+}
+.avatar-circle {
+  width: 32px;
+  height: 32px;
+  background-color: #dee2e6; /* light gray */
+  color: #343a40; /* dark text */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 16px;
+  text-transform: uppercase;
+}
+
+
+.contact-info-sidebar {
+  transition: transform 0.3s ease-in-out;
+}
+/* Remove Bootstrap's center flexbox */
+.modal.modal-bottom-left {
+  display: block !important;
+}
+
+/* Pin dialog bottom-left */
+.modal.modal-bottom-left .modal-dialog {
+  position: fixed !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  margin: 0 !important;
+  transform: none !important;
+  max-width: 400px; /* adjust width */
+}
+
+
+.placeholder-container {
+  background-color: #c5c1c1;
+  border-radius: 10px;
+  padding: 2rem;
+}
+
+
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0,0,0,0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1050;
+}
+
+.enlarged-image {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}

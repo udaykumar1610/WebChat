@@ -1,0 +1,36 @@
+<nav class="navbar navbar-expand-lg custom-navbar">
+  <div class="container-fluid">
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarContent"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarContent">
+      <!-- Left-side nav links -->
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link custom-nav-link" routerLink="['home']" routerLinkActive="active-link" >Home</a>
+        </li>
+        <!-- <li class="nav-item">
+          <a class="nav-link custom-nav-link" [routerLink]="['conversation']" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">Chat</a>
+        </li> -->
+        <li class="nav-item">
+          <a class="nav-link custom-nav-link" [routerLink]="['pages']" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">Chat</a>
+        </li>
+        
+      </ul>
+
+      <!-- Right-side auth buttons -->
+      <div class="d-flex">
+        <button (click)="logout()" class="btn btn-secondary" >Logout</button>
+        <!-- <a class="btn btn-outline-light me-2 custom-btn" routerLink="/login">Login</a>
+        <a class="btn btn-light custom-btn" routerLink="/register">Register</a> -->
+      </div>
+    </div>
+  </div>
+</nav>
+<router-outlet></router-outlet>
